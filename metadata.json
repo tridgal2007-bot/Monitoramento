@@ -1,0 +1,6 @@
+{
+  "name": "O Monumento Soares",
+  "description": "Um memorial digital e monitor de status em tempo real para Matheus Soares em Alagoinhas, Bahia.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": []
+}

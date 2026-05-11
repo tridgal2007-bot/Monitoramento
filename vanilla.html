@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monumento de Sophia - Vanilla Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f1a;
+            color: #f1f5f9;
+            overflow: hidden;
+            margin: 0;
+            height: 100vh;
+        }
+
+        .bg-spidey-web {
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.05) 0%, transparent 60%),
+                linear-gradient(30deg, rgba(255, 255, 255, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.02) 87.5%, rgba(255, 255, 255, 0.02));
+            background-size: 80px 140px;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-spidey-web">
+    <!-- Simples tela de Login -->
+    <div id="login" class="fixed inset-0 flex items-center justify-center p-6 z-50">
+        <div class="glass p-12 rounded-[50px] text-center max-w-sm w-full border-rose-500/20">
+            <i data-lucide="heart" class="w-12 h-12 text-rose-500 mx-auto mb-6"></i>
+            <h1 class="text-xs font-black uppercase tracking-[0.5em] text-rose-400 mb-2">Para Sophia</h1>
+            <p class="text-[10px] text-white/40 mb-8 uppercase tracking-widest">Identifique-se</p>
+            <input type="password" id="pass" placeholder="DIGITE SEU NOME" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-center tracking-[0.3em] font-bold text-xs outline-none focus:border-rose-500/50 mb-6 transition-all">
+            <button onclick="login()" class="w-full bg-rose-500 py-4 rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-xl hover:bg-rose-400 transition-colors">Entrar</button>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <div id="main" class="hidden h-screen flex flex-col p-10 md:p-20 relative">
+        <nav class="flex justify-between items-center mb-20">
+            <div class="flex items-center gap-4">
+                <i data-lucide="heart" class="w-6 h-6 text-rose-500 fill-rose-500 animate-pulse"></i>
+                <span class="text-xs font-black uppercase tracking-widest">O Monumento de Sophia</span>
+            </div>
+            <div class="hidden md:block text-[10px] font-bold uppercase tracking-widest opacity-40">Amigão da Vizinhança Ativo</div>
+        </nav>
+
+        <main class="flex-1 flex flex-col items-center justify-center">
+            <div class="text-center mb-12">
+                <h2 class="text-[11px] uppercase tracking-[0.8em] text-rose-400 mb-4 font-black">Meu Status</h2>
+                <h1 class="text-6xl md:text-9xl font-black tracking-tighter">MATHEUS <span class="text-rose-600">SOARES</span></h1>
+            </div>
+            
+            <div class="glass w-64 h-64 md:w-80 md:h-80 rounded-full flex flex-col items-center justify-center animate-float border-rose-500/20">
+                <span class="text-[10px] uppercase tracking-widest text-rose-400 mb-2">Estado</span>
+                <span class="text-6xl md:text-7xl font-black">VIVO</span>
+                <p class="mt-6 text-[10px] tracking-widest text-white/30">BATER CARINHO POR SOPHIA</p>
+            </div>
+        </main>
+
+        <footer class="mt-auto flex justify-between items-end opacity-40">
+            <p class="text-[10px] font-bold uppercase tracking-widest max-w-xs">Proteção Sophia v1.0 - Teioso está de olho.</p>
+            <div class="text-right text-[10px] font-mono tracking-widest">UPTIME: ETERNAL LOVE</div>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function login() {
+            const val = document.getElementById('pass').value;
+            if (val.toLowerCase() === 'sophia') {
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('main').classList.remove('hidden');
+                alert('Bem-vinda, gatinha! Matheus está seguro. ❤️');
+            } else {
+                alert('Nome errado! Vc sabe quem é.');
+            }
+        }
+    </script>
+</body>
+</html>
